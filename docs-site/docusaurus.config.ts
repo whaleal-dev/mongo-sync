@@ -7,8 +7,8 @@ const siteUrl = process.env.DOCS_SITE_URL ?? 'https://docs.whaleal.com';
 const siteBaseUrl = process.env.DOCS_SITE_BASE_URL ?? '/mongo-sync/';
 
 const config: Config = {
-  title: 'mongo-sync MongoDB 同步 SDK | Whaleal 文档',
-  tagline: 'MongoDB 文档同步 SDK · 全量 + 增量 · DDL 跟随 · 多库表过滤',
+  title: 'mongo-sync MongoDB 数据同步工具 | Whaleal 文档',
+  tagline: 'MongoDB 数据同步工具 · 全量 + 增量 · DDL 跟随 · 多库表过滤',
   favicon: 'img/favicon.png',
   future: {v4: true},
   url: siteUrl,

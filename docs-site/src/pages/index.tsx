@@ -60,7 +60,7 @@ function QuickNavigation() {
           按任务进入
         </Heading>
         <p className={styles.quickRoutesIntro}>
-          MongoDB 文档同步 SDK：一套 API 或一条命令，完成全量 + 增量、DDL 跟随、多库表过滤与数据校验。
+          MongoDB 数据同步工具：一套 API 或一条命令，完成全量 + 增量、DDL 跟随、多库表过滤与数据校验。
         </p>
         <div className={styles.quickRouteGrid}>
           {quickRoutes.map((route) => (
@@ -80,7 +80,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="mongo-sync 是 Whaleal 出品的 MongoDB 文档同步 SDK：安装、配置、同步模式、SDK 与控制面、数据校验与排障。">
+      description="mongo-sync 是 Whaleal 出品的 MongoDB 数据同步工具：安装、配置、同步模式、控制面、数据校验与排障。">
       <HomepageHeader />
       <main>
         <QuickNavigation />
