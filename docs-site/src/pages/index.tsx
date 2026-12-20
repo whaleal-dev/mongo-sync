@@ -43,7 +43,7 @@ function HomepageHeader() {
           <Link className="button button--secondary button--lg" to="/docs/">
             开始阅读手册
           </Link>
-          <Link className="button button--info button--lg" to="/docs/intro">
+          <Link className="button button--outline button--secondary button--lg" to="/docs/intro">
             这是给谁用的
           </Link>
         </div>
