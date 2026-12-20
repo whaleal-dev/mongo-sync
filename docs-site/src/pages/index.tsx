@@ -80,7 +80,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="mongo-sync 使用手册：MongoDB 文档同步 SDK 的安装、配置、同步模式、SDK 与控制面、数据校验与排障。">
+      description="mongo-sync 是 Whaleal 出品的 MongoDB 文档同步 SDK：安装、配置、同步模式、SDK 与控制面、数据校验与排障。">
       <HomepageHeader />
       <main>
         <QuickNavigation />
