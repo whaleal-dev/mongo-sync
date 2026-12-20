@@ -32,8 +32,6 @@ const config: Config = {
         docs: {
           routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
-          // 站点内容由 scripts/sync-docs.mjs 从仓库 doc/ 生成，编辑入口指回真源
-          editUrl: 'https://github.com/whaleal-dev/mongo-sync/tree/main/doc/',
         },
         blog: false,
         theme: {
