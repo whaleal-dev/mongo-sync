@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="mongo-sync — MongoDB 文档同步 SDK">
-  <title>mongo-sync — MongoDB 文档同步 SDK</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="mongo-sync — MongoDB 数据同步工具">
+  <title>mongo-sync — MongoDB 数据同步工具</title>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F9D58"/>
-      <stop offset="52%" stop-color="#128C6E"/>
-      <stop offset="100%" stop-color="#2E86C1"/>
+      <stop offset="0%" stop-color="#A31C19"/>
+      <stop offset="52%" stop-color="#CF2C27"/>
+      <stop offset="100%" stop-color="#E43730"/>
     </linearGradient>
     <radialGradient id="glow" cx="84%" cy="14%" r="58%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
@@ -32,11 +32,11 @@
         font-family="'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
         font-size="72">mongo-sync</text>
 
-  <text x="600" y="182" text-anchor="middle" fill="#EAF7F0"
+  <text x="600" y="182" text-anchor="middle" fill="#FFF1EF"
         font-family="'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
-        font-size="25">MongoDB 文档同步 SDK · 全量 + 增量 · DDL 跟随 · 多库表过滤</text>
+        font-size="25">MongoDB 数据同步工具 · 全量 + 增量 · DDL 跟随 · 多库表过滤</text>
 
-  <text x="600" y="220" text-anchor="middle" fill="#CFE9EF"
+  <text x="600" y="220" text-anchor="middle" fill="#FFE0DC"
         font-family="'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
         font-size="21">ChangeStream / Oplog → MongoDB · DocumentDB · DDS ｜ Kafka Sink</text>
 </svg>
