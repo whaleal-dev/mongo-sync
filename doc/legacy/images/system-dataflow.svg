@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">DocumentDataTransfer 端到端数据流</title>
+  <desc id="desc">展示全量、增量、实时和备份四类数据路径，以及组合模式的顺序执行关系。</desc>
+  <defs>
+    <style>.bg{fill:#f8fafc}.title{font:700 28px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}.h{font:700 16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#0f172a}.t{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;fill:#334155}.box{fill:#fff;stroke:#94a3b8;stroke-width:2}.full{fill:#eff6ff;stroke:#3b82f6;stroke-width:2}.real{fill:#ecfdf5;stroke:#10b981;stroke-width:2}.back{fill:#fff7ed;stroke:#f97316;stroke-width:2}.arr{fill:none;stroke:#64748b;stroke-width:2;marker-end:url(#a)}.seq{fill:none;stroke:#8b5cf6;stroke-width:3;stroke-dasharray:8 6;marker-end:url(#v)}.note{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:2}</style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#64748b"/></marker><marker id="v" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#8b5cf6"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="700"/><text class="title" x="60" y="58">端到端数据流</text>
+  <rect class="box" x="55" y="120" width="180" height="440" rx="16"/><text class="h" x="105" y="155">源 MongoDB</text>
+  <rect class="box" x="965" y="120" width="180" height="440" rx="16"/><text class="h" x="1007" y="155">目标 MongoDB</text>
+
+  <rect class="full" x="320" y="115" width="555" height="105" rx="14"/><text class="h" x="345" y="150">all：全量复制</text><text class="t" x="345" y="179">集合扫描 → _id 范围任务 → InsertOneModel 批次 → bulkWrite</text>
+  <path class="arr" d="M235 167 H315"/><path class="arr" d="M875 167 H960"/>
+  <rect class="real" x="320" y="260" width="555" height="105" rx="14"/><text class="h" x="345" y="295">realTime：持续同步</text><text class="t" x="345" y="324">Oplog／Change Stream → 解析 → namespace → bucket → Writer</text>
+  <path class="arr" d="M235 312 H315"/><path class="arr" d="M875 312 H960"/>
+  <rect class="real" x="320" y="405" width="555" height="105" rx="14"/><text class="h" x="345" y="440">增量回放</text><text class="t" x="345" y="469">限定时间范围读取 Oplog／Change Stream → 解析 → 目标执行</text>
+  <path class="arr" d="M235 457 H315"/><path class="arr" d="M875 457 H960"/>
+
+  <rect class="note" x="270" y="585" width="660" height="76" rx="14"/><text class="h" x="300" y="617">组合模式不是并行执行</text><text class="t" x="300" y="642">allAndIncrement / allAndRealTime：先等待全量流程结束，再启动后续流程。</text>
+  <path class="seq" d="M600 220 V255"/><path class="seq" d="M620 220 C750 245 750 370 620 400"/>
+</svg>

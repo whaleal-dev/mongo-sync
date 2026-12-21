@@ -126,6 +126,9 @@ mvn clean install -DskipTests
 | [mongo-sync-client/README.md](../mongo-sync-client/README.md) | 同步编排 / SyncMode |
 | [doc/examples/](../doc/examples/) | 配置文件示例（properties） |
 | [doc/oplog/](../doc/oplog/) | Oplog 样例 |
+| [doc/backup-and-sharding.md](../doc/backup-and-sharding.md) | 补齐的 Oplog 备份与分片元数据入口 |
+| [doc/legacy/EVOLUTION.md](../doc/legacy/EVOLUTION.md) | DDT → mongo-sync 演进对照（一致性风险逐条状态） |
+| [doc/legacy/README.md](../doc/legacy/README.md) | DDT 时期设计文档与架构图归档（历史资料，非当前实现） |
 | [rds-sync 架构](https://github.com/whaleal-dev/rds-sync/blob/main/docs/ARCHITECTURE.md) | 关系库同步契约（控制面对齐本仓） |
 
 ## 7. 建议后续（按优先级）

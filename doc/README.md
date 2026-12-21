@@ -33,6 +33,8 @@
 | [SDK 与控制面](guide/api.md) | `MongoSyncClient` / `MongoMultiSyncClient`、HTTP 控制面、错误码 |
 | [数据校验](guide/verify.md) | `VerifyMain`：COUNT / ID / FULL 三种比对与结果解读 |
 | [运行与排障](guide/operations.md) | 部署、进度字段、告警、故障排查、已知限制、FAQ |
+| [Oplog 备份与分片元数据](backup-and-sharding.md) | 两个独立运维入口：Oplog 备份、分片 admin 动作（默认 dryRun） |
+| [历史设计资料：DDT 时期](legacy/README.md) | 前身 DDT 的设计文档与架构图归档；**先看** [演进对照](legacy/EVOLUTION.md) |
 
 ---
 

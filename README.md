@@ -226,6 +226,7 @@ MongoSyncClient.create(MongoSyncClient.builder()
 | [bin/README.md](bin/README.md) | 脚本入口详解 |
 | [doc/backup-and-sharding.md](doc/backup-and-sharding.md) | Oplog 备份入口与分片元数据（对齐 DDT 的 backup / clusterInfoSet 能力） |
 | [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md) | 架构、能力清单与已知限制 |
+| [doc/legacy/README.md](doc/legacy/README.md) | 前身 DDT 的设计文档与架构图归档（历史资料）；演进对照见 [EVOLUTION.md](doc/legacy/EVOLUTION.md) |
 | [doc/examples/mongo-sync.example.properties](doc/examples/mongo-sync.example.properties) | 同步配置示例 |
 | [doc/examples/mongo-sync-kafka.example.properties](doc/examples/mongo-sync-kafka.example.properties) | Kafka Sink配置示例 |
 | [doc/examples/mongo-verify.example.properties](doc/examples/mongo-verify.example.properties) | 校验配置示例 |
