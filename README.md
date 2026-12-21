@@ -91,11 +91,13 @@ Sink **不感知** 捕获协议——无论 Oplog 还是 ChangeStream，统一�
 
 ## 高效数据校验
 
-- 能确保数据总量一致
-- 能确保数据信息一致
-- 能确保异构系统数据同步一致
-- 能确保数据索引一致
-- 能确保数据结构一致
+`verify.sh` 提供独立于同步链路的事后比对（`COUNT` / `ID` / `FULL`）：
+
+- **总量**：`COUNT` 比对两端文档数
+- **内容**：`FULL` 比对 `_id` 与文档内容（可忽略自动维护字段）
+- **缺漏**：`ID` 双向查「源端有 Sink 无」与「Sink 有源端无」
+
+> 边界：校验**不是快照读**（并发写入下有瞬时差异），且**不校验索引与结构**——"校验通过"不等于"索引/结构一致"。索引与结构由同步侧元数据预建与 DDL 跟随负责。完整语义见 [一致性说明](doc/guide/consistency.md) 与 [数据校验](doc/guide/verify.md)。
 
 ---
 
@@ -111,10 +113,12 @@ Sink **不感知** 捕获协议——无论 Oplog 还是 ChangeStream，统一�
 
 ## 高速数据同步机制
 
-- 100% 传输带宽利用率
-- 可控 CPU 利用率
-- 内存使用率可配置
-- 支持多表并传
+- 按 `_id` 切段并行读 + 分桶有序写 + Disruptor 背压
+- 写线程数 / 批次大小 / 桶数 / 队列容量均可配置（`sink.writer.threads`、`sink.batch.size`、`bucket.num`、`bucket.queue.capacity`）
+- 堆内存由 `JAVA_OPTS` 控制，可按需调整
+- 支持多库表并传
+
+> 吞吐取决于源/目标端性能、网络与配置，请以自身环境压测为准，不承诺固定带宽利用率。
 
 ---
 
@@ -206,11 +210,11 @@ MongoSyncClient.create(MongoSyncClient.builder()
 
 ### 数据校验功能有哪些？
 
-提供高效数据校验功能，能确保数据总量一致、数据信息一致、异构系统数据同步一致、数据索引一致以及数据结构一致，全方位保障数据准确性。
+`verify.sh` 提供 `COUNT`（总量）、`ID`（缺漏）、`FULL`（内容）三种事后比对，可接 CI。注意它不是快照读，也不校验索引与结构；切流前应配合人工复核。详见 [数据校验](doc/guide/verify.md) 与 [一致性说明](doc/guide/consistency.md)。
 
 ### 同步性能如何？
 
-采用高速数据同步机制，实现 100% 传输带宽利用率，支持可控 CPU 利用率，内存使用率可配置，并支持多表并传，确保同步过程高效稳定。同时支持断点续传功能，避免网络中断导致的数据丢失。
+按 `_id` 切段并行读、分桶有序写、Disruptor 背压，写线程/批次/桶数/队列均可配置，支持多表并传；配 `offset.store.dir` 支持断点续传。吞吐取决于源/目标端与网络，请以自身环境压测为准。
 
 ### 要同步 MySQL / Oracle / PostgreSQL 用哪个？
 
@@ -226,6 +230,7 @@ MongoSyncClient.create(MongoSyncClient.builder()
 | [bin/README.md](bin/README.md) | 脚本入口详解 |
 | [doc/backup-and-sharding.md](doc/backup-and-sharding.md) | Oplog 备份入口与分片元数据（对齐 DDT 的 backup / clusterInfoSet 能力） |
 | [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md) | 架构、能力清单与已知限制 |
+| [doc/guide/consistency.md](doc/guide/consistency.md) | **一致性语义权威口径**：at-least-once、幂等边界、位点时机、校验边界、写失败语义 |
 | [doc/design/offset-after-write-proposal.md](doc/design/offset-after-write-proposal.md) | 方案评审稿：写成功后推进位点（未实现，待评审） |
 | [doc/legacy/README.md](doc/legacy/README.md) | 前身 DDT 的设计文档与架构图归档（历史资料）；演进对照见 [EVOLUTION.md](doc/legacy/EVOLUTION.md) |
 | [doc/examples/mongo-sync.example.properties](doc/examples/mongo-sync.example.properties) | 同步配置示例 |

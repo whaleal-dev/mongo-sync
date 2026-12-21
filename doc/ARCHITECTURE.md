@@ -127,6 +127,8 @@ mvn clean install -DskipTests
 | [doc/examples/](../doc/examples/) | 配置文件示例（properties） |
 | [doc/oplog/](../doc/oplog/) | Oplog 样例 |
 | [doc/backup-and-sharding.md](../doc/backup-and-sharding.md) | 补齐的 Oplog 备份与分片元数据入口 |
+| [doc/guide/consistency.md](../doc/guide/consistency.md) | 一致性语义权威口径（at-least-once / 幂等 / 位点 / 校验边界） |
+| [doc/design/offset-after-write-proposal.md](../doc/design/offset-after-write-proposal.md) | 方案评审稿：写成功后推进位点（未实现） |
 | [doc/legacy/EVOLUTION.md](../doc/legacy/EVOLUTION.md) | DDT → mongo-sync 演进对照（一致性风险逐条状态） |
 | [doc/legacy/README.md](../doc/legacy/README.md) | DDT 时期设计文档与架构图归档（历史资料，非当前实现） |
 | [rds-sync 架构](https://github.com/whaleal-dev/rds-sync/blob/main/docs/ARCHITECTURE.md) | 关系库同步契约（控制面对齐本仓） |

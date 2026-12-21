@@ -15,7 +15,7 @@
 | 我是谁 | 建议顺序 |
 |--------|----------|
 | 第一次接触，想先跑起来 | [前言](intro.md) → [快速开始](getting-started/quickstart.md) → [配置项全解](guide/configuration.md) 的「最小可用配置」 |
-| 要评估能不能用于我的场景 | [前言](intro.md) → [概念总览](concepts/overview.md) → [同步模式](guide/sync-modes.md) → [运行与排障](guide/operations.md) 的「能力边界」 |
+| 要评估能不能用于我的场景 | [前言](intro.md) → [概念总览](concepts/overview.md) → [一致性语义](guide/consistency.md) → [同步模式](guide/sync-modes.md) → [运行与排障](guide/operations.md) 的「能力边界」 |
 | 要写代码嵌入到自己的服务 | [概念总览](concepts/overview.md) → [SDK 与控制面](guide/api.md) → 各模块 README |
 | 要负责上线与运维 | [快速开始](getting-started/quickstart.md) → [配置项全解](guide/configuration.md) → [运行与排障](guide/operations.md) → [数据校验](guide/verify.md) |
 
@@ -32,9 +32,12 @@
 | [同步模式](guide/sync-modes.md) | 四种模式的行为、全量与增量如何衔接、怎么选 |
 | [SDK 与控制面](guide/api.md) | `MongoSyncClient` / `MongoMultiSyncClient`、HTTP 控制面、错误码 |
 | [数据校验](guide/verify.md) | `VerifyMain`：COUNT / ID / FULL 三种比对与结果解读 |
+| [一致性语义](guide/consistency.md) | **权威口径**：at-least-once、幂等边界、位点时机、校验边界、切流语义、写失败不重试 |
 | [运行与排障](guide/operations.md) | 部署、进度字段、告警、故障排查、已知限制、FAQ |
 | [Oplog 备份与分片元数据](backup-and-sharding.md) | 两个独立运维入口：Oplog 备份、分片 admin 动作（默认 dryRun） |
 | [历史设计资料：DDT 时期](legacy/README.md) | 前身 DDT 的设计文档与架构图归档；**先看** [演进对照](legacy/EVOLUTION.md) |
+
+**设计评审稿（未实现，供评审）**：[写成功后推进位点](design/offset-after-write-proposal.md)
 
 ---
 
