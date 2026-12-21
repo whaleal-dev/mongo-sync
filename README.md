@@ -224,6 +224,7 @@ MongoSyncClient.create(MongoSyncClient.builder()
 |------|------|
 | **[doc/使用手册](doc/README.md)** | **面向接入方与运维的完整手册**：快速开始 / 配置全解 / 同步模式 / SDK 与 HTTP 控制面 / 数据校验 / 运行排障 |
 | [bin/README.md](bin/README.md) | 脚本入口详解 |
+| [doc/backup-and-sharding.md](doc/backup-and-sharding.md) | Oplog 备份入口与分片元数据（对齐 DDT 的 backup / clusterInfoSet 能力） |
 | [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md) | 架构、能力清单与已知限制 |
 | [doc/examples/mongo-sync.example.properties](doc/examples/mongo-sync.example.properties) | 同步配置示例 |
 | [doc/examples/mongo-sync-kafka.example.properties](doc/examples/mongo-sync-kafka.example.properties) | Kafka Sink配置示例 |
