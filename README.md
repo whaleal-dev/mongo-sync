@@ -20,6 +20,8 @@
 
 **MongoDB 文档同步 SDK / 工具**（Java 8+）
 
+> **项目沿革**：本项目曾用名 DDT（Document Data Transfer）、MongoT。
+
 **主路径：MongoDB → MongoDB**（自建 / 云上均支持）。  
 同构兼容库亦可：Amazon **DocumentDB**、阿里云 **DDS** 等 MongoDB 协议兼容的文档库。  
 **Kafka Sink**：`sink.type=kafka`，把变更写成 mongo-kafka 兼容的 Change Stream 消息，供下游消费或再经 mongo-kafka Sink 落库。
