@@ -13,6 +13,11 @@
 
 # mongo-sync
 
+**作者**：[HP](https://docs.whaleal.com/resume-site/)，公众号自媒体写作者、互联网技术与产品人，一线 AI 实践者，主要实践方向包括自媒体写作、知识管理和 AI 编程工具／产品。
+
+- 作者简介：[经历、技术背景与实践](https://docs.whaleal.com/resume-site/)
+- [whaleal-dev 公开仓库](https://github.com/whaleal-dev)：组织开源项目、源码与更新。
+
 **MongoDB 文档同步 SDK / 工具**（Java 8+）
 
 **主路径：MongoDB → MongoDB**（自建 / 云上均支持）。  
@@ -239,10 +244,6 @@ MongoSyncClient.create(MongoSyncClient.builder()
 > 生产请配置 `offset.store.dir`、注入 `SyncWriteErrorHandler`，切换前用 `verify.sh` 抽检。DocumentDB / DDS 与社区版在部分算子、DDL 上可能有差异，迁云前务必验证。更细限制见 [架构说明](doc/ARCHITECTURE.md)。
 
 ---
-
-## 主要贡献者
-
-- [LHP](https://github.com/GitHubLhp123)
 
 ---
 
