@@ -38,6 +38,9 @@ function HomepageHeader() {
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
         <img className={styles.banner} src={bannerUrl} alt="mongo-sync" />
+        <Heading as="h1" className="hero__title">
+          mongo-sync — MongoDB 数据同步工具
+        </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
         <div className={styles.buttons}>
           <Link className="button button--secondary button--lg" to="/docs/">
@@ -80,7 +83,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="mongo-sync 是 Whaleal 出品的 MongoDB 数据同步工具：安装、配置、同步模式、控制面、数据校验与排障。">
+      description="mongo-sync 是 MongoDB 数据同步工具：全量 + 增量、DDL 跟随、多库表过滤与数据校验；提供安装、配置、同步模式、控制面与排障手册。">
       <HomepageHeader />
       <main>
         <QuickNavigation />
