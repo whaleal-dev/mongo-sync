@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="doc/assets/banner.svg" alt="mongo-sync — MongoDB 文档同步 SDK" />
+  <img src="doc/assets/banner.svg" alt="mongo-sync — MongoDB 数据同步工具" />
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 - 作者简介：[经历、技术背景与实践](https://docs.whaleal.com/resume-site/)
 - [whaleal-dev 公开仓库](https://github.com/whaleal-dev)：组织开源项目、源码与更新。
 
-**MongoDB 文档同步 SDK / 工具**（Java 8+）
+**MongoDB 数据同步工具**（Java 8+）
 
 > **项目沿革**：本项目曾用名 DDT（Document Data Transfer）、MongoT。
 

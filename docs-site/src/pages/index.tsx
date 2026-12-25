@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import Head from '@docusaurus/Head';
 import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
@@ -84,6 +85,8 @@ export default function Home(): ReactNode {
     <Layout
       title={siteConfig.title}
       description="mongo-sync 是 MongoDB 数据同步工具：全量 + 增量、DDL 跟随、多库表过滤与数据校验；提供安装、配置、同步模式、控制面与排障手册。">
+      {/* 首页 title 固定完整定位标题，不受文档页站点短名后缀影响 */}
+      <Head><title>mongo-sync MongoDB 数据同步工具</title></Head>
       <HomepageHeader />
       <main>
         <QuickNavigation />

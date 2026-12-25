@@ -1,10 +1,15 @@
+---
+title: 使用手册
+description: mongo-sync 是 MongoDB 数据同步工具，支持全量与增量同步、DDL 跟随、多库表过滤与数据校验，提供安装、配置、同步模式、控制面与排障手册。
+---
+
 <p align="center">
-  <img src="assets/banner.svg" alt="mongo-sync — MongoDB 文档同步 SDK" />
+  <img src="assets/banner.svg" alt="mongo-sync — MongoDB 数据同步工具" />
 </p>
 
 # mongo-sync 使用手册
 
-> **MongoDB 文档同步 SDK / 工具（Java 8+）** —— 一套 API / 一条命令，完成全量 + 增量、DDL 跟随、多库表过滤与数据校验。
+> **MongoDB 数据同步工具（Java 8+）** —— 一套 API / 一条命令，完成全量 + 增量、DDL 跟随、多库表过滤与数据校验。
 
 本目录是面向**接入方与运维**的完整使用手册。仓库根目录的 [README.md](../README.md) 只做产品概览与选型，深入细节以本手册为准。
 

@@ -1,3 +1,6 @@
+---
+description: "介绍 MongoDB 数据同步的典型场景与 mongo-sync 定位，以及全量 + 增量、DDL 跟随与数据校验能力。"
+---
 # 前言
 
 ## 为什么需要 mongo-sync

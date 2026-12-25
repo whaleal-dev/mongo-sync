@@ -1,3 +1,6 @@
+---
+description: "mongo-sync 快速开始：Java 8+ 与 MongoDB 环境要求，以及脚本、Maven 与嵌入式 SDK 启动路径。"
+---
 # 快速开始
 
 ## 环境要求

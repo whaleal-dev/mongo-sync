@@ -7,7 +7,7 @@ const siteUrl = process.env.DOCS_SITE_URL ?? 'https://docs.whaleal.com';
 const siteBaseUrl = process.env.DOCS_SITE_BASE_URL ?? '/mongo-sync/';
 
 const config: Config = {
-  title: 'mongo-sync MongoDB 数据同步工具',
+  title: 'mongo-sync 同步工具',
   tagline: 'MongoDB 数据同步工具 · 全量 + 增量 · DDL 跟随 · 多库表过滤',
   favicon: 'img/favicon.png',
   future: {v4: true},
@@ -41,6 +41,8 @@ s.parentNode.insertBefore(hm, s);
   baseUrl: siteBaseUrl,
   organizationName: 'whaleal-dev',
   projectName: 'mongo-sync',
+  // 百度统计 SPA 站内跳转 PV 补报（首屏由 <head> hm.js 上报，仅 docs.whaleal.com 放行）
+  clientModules: [require.resolve('./src/client/baidu-tongji.ts')],
   onBrokenLinks: 'throw',
 
   // 手册是纯 GFM Markdown：正文里有 <version>、<hash> 这类占位符和原生 HTML 横幅。

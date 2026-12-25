@@ -1,3 +1,6 @@
+---
+description: "mongo-sync 的 SDK 客户端与 HTTP 控制面接口：启动方式、进度查询、切流状态与常用 API。"
+---
 # SDK 与控制面
 
 ## 两个客户端

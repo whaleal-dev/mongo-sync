@@ -1,3 +1,6 @@
+---
+description: "配置来源为 java.util.Properties 文件或等价 Builder 调用，键名两侧一致，可先脚本试跑再改为代码。"
+---
 # 配置项全解
 
 配置来源是 `java.util.Properties` 文件（脚本 / `--config` 传入），或等价的 Builder 调用。键名在两侧完全一致，便于「先脚本试跑、再改成代码」。
