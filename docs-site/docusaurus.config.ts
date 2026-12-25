@@ -11,6 +11,20 @@ const config: Config = {
   tagline: 'MongoDB 数据同步工具 · 全量 + 增量 · DDL 跟随 · 多库表过滤',
   favicon: 'img/favicon.png',
   future: {v4: true},
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {type: 'application/ld+json'},
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'mongo-sync MongoDB 数据同步工具',
+        url: 'https://docs.whaleal.com/mongo-sync/',
+        inLanguage: 'zh-CN',
+        description: 'mongo-sync 是 MongoDB 数据同步工具：全量 + 增量、DDL 跟随、多库表过滤与数据校验；提供安装、配置、同步模式、控制面与排障手册。',
+      }),
+    },
+  ],
   url: siteUrl,
   baseUrl: siteBaseUrl,
   organizationName: 'whaleal-dev',
