@@ -24,6 +24,18 @@ const config: Config = {
         description: 'mongo-sync 是 MongoDB 数据同步工具：全量 + 增量、DDL 跟随、多库表过滤与数据校验；提供安装、配置、同步模式、控制面与排障手册。',
       }),
     },
+    {
+      // 百度统计（docs.whaleal.com 站点）：docs 域各站共用同一 ID。
+      tagName: 'script',
+      attributes: {},
+      innerHTML: `var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?a592df7e4a0c989182fad01e4332e365";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();`,
+    },
   ],
   url: siteUrl,
   baseUrl: siteBaseUrl,
