@@ -108,15 +108,9 @@ s.parentNode.insertBefore(hm, s);
           position: 'left',
           label: '使用手册',
         },
-        {
-          type: 'search',
-          position: 'right',
-        },
-        {
-          href: 'https://github.com/whaleal-dev/mongo-sync',
-          label: 'GitHub',
-          position: 'right',
-        },
+        {type: 'search', position: 'right'},
+        {href: 'https://www.whaleal.com', label: '官网', position: 'right'},
+        {href: 'https://console.whaleal.com', label: '控制台', position: 'right'},
       ],
     },
     footer: {
