@@ -34,6 +34,41 @@ const sidebars: SidebarsConfig = {
       label: '参考',
       items: ['ARCHITECTURE'],
     },
+    {
+      type: 'category',
+      label: 'mongo-sync（原 DDT）手册',
+      items: [
+        'ddt/index',
+        {
+          type: 'category',
+          label: '概述',
+          items: [
+            'ddt/introduction/architecture',
+            'ddt/introduction/customer-case',
+          ],
+        },
+        {
+          type: 'category',
+          label: '安装',
+          items: [
+            'ddt/install/requirement',
+            'ddt/install/installation',
+            'ddt/install/quick-start',
+            'ddt/install/configuring',
+          ],
+        },
+        {
+          type: 'category',
+          label: '用例',
+          items: [
+            'ddt/use-case/functional-test',
+            'ddt/use-case/full-test',
+            'ddt/use-case/real-time-test',
+            'ddt/use-case/mongodb-version',
+          ],
+        },
+      ],
+    },
   ],
 };
 

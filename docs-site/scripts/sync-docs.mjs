@@ -47,6 +47,18 @@ const INCLUDE_DOCS = [
   'guide/verify.md',
   'guide/operations.md',
   'ARCHITECTURE.md',
+  // DDT（Document Data Transfer）历史手册：与 mongo-sync 功能一致，合并自 wap 站群
+  'ddt/index.md',
+  'ddt/introduction/architecture.md',
+  'ddt/introduction/customer-case.md',
+  'ddt/install/requirement.md',
+  'ddt/install/installation.md',
+  'ddt/install/quick-start.md',
+  'ddt/install/configuring.md',
+  'ddt/use-case/functional-test.md',
+  'ddt/use-case/full-test.md',
+  'ddt/use-case/real-time-test.md',
+  'ddt/use-case/mongodb-version.md',
 ];
 
 /** 需要一并拷进站点静态目录的资源：源路径（相对 SRC_DIR）→ static 下目标路径。 */
@@ -99,6 +111,12 @@ function rewriteTarget(target, srcRel, {image = false} = {}) {
   if (rawPath === '') return target; // 纯锚点，原样保留
 
   const abs = path.posix.normalize(path.posix.join(path.posix.dirname(srcRel), rawPath));
+
+  // DDT 手册插图：随站点静态发布，不依赖 GitHub raw（避免站群外链与第三方托管）
+  if (image && abs.startsWith('images/ddt/')) {
+    // pathname:// 告诉 Docusaurus 这是按 baseUrl 发布的静态路径，不做源码文件存在性校验
+    return `pathname://${BASE_URL}img/ddt/${path.posix.basename(abs)}`;
+  }
 
   // 落在站点外的（../xxx）
   if (abs.startsWith('..')) {
@@ -172,6 +190,18 @@ function main() {
     const to = path.join(outStatic, dest);
     fs.mkdirSync(path.dirname(to), {recursive: true});
     fs.copyFileSync(from, to);
+  }
+
+  // DDT 手册插图 → static/img/ddt/
+  const ddtImages = path.join(srcRoot, 'images', 'ddt');
+  if (fs.existsSync(ddtImages)) {
+    const to = path.join(outStatic, 'img', 'ddt');
+    fs.rmSync(to, {recursive: true, force: true});
+    fs.mkdirSync(to, {recursive: true});
+    for (const name of fs.readdirSync(ddtImages)) {
+      if (!/\.(png|jpe?g|gif|svg|webp)$/i.test(name)) continue;
+      fs.copyFileSync(path.join(ddtImages, name), path.join(to, name));
+    }
   }
 
   console.log(
